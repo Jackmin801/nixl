@@ -26,10 +26,14 @@ py.extension_module('_bindings',
            include_directories: [nixl_inc_dirs, utils_inc_dirs],
            install: true)
 
+py.install_sources('_bindings.pyi', subdir: (cuda_wheel_dir))
+
 py.extension_module('_utils',
            'nixl_utils.cpp',
            subdir: (cuda_wheel_dir),
            dependencies: [pybind_dep],
            install: true)
+
+py.install_sources('_utils.pyi', subdir: (cuda_wheel_dir))
 
 subdir('nixl-meta')

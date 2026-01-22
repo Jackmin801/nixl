@@ -15,3 +15,5 @@
 
 fs = import('fs')
 fs.copyfile('__init__.py')
+fs.copyfile('__init__.pyi')
+fs.copyfile('py.typed')
